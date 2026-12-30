@@ -101,40 +101,47 @@ BSTNode*cur=node;
     }
     return cur;
 }
-// 4. 删除（进阶关，先放这，等前三关跑通再攻它）
-BSTNode* DeleteNode(BSTNode *root, int key) {
-    // TODO: 后面再写
+BSTNode*DeleteNode(BSTNode*root,int key)
+{
     if(root==NULL)return NULL;
-
     if(key>root->data)
     {
         root->right=DeleteNode(root->right,key);
-    }
-    else if(key<root->data)
+
+    }else if(key<root->data)
     {
         root->left=DeleteNode(root->left,key);
     }
-    else
+    else 
     {
         if(root->left==NULL&&root->right==NULL)
         {
             free(root);
-        return NULL;
-    } 
-    else if(root->left==NULL||root->right==NULL)
-    {
-        BSTNode*temp=root->left!=NULL?root->left:root->right;
-        free(root);
-        return temp;    
-    }else{
-        BSTNode*minNode=FindMin(root->right);
-        root->data=minNode->data;
-        
-       root->right=DeleteNode(root->right,minNode->data);
-        }}
-        return root;
+            return NULL;
+        }else if(root->left==NULL||root->right==NULL)
+        {
+            BSTNode*temp=root->left!=NULL?root->left:root->right;
+            free(root);
+            return temp;
+        }
+        else {
+            BSTNode*minNode=FindMin(root->right);
+            root->data=minNode->data;
+            root->right=DeleteNode(root->right,minNode->data);
+        }
     }
+}
 
+BSTNode*FinMin(BSTNode*node)
+{
+    if(node==NULL)return NULL;
+    BSTNode*cur=node;
+    while(cur->left!=NULL)
+    {
+        cur=cur->left;
+    }
+    return cur;
+}
 
 int main(void) {
     BSTNode *root = NULL;
