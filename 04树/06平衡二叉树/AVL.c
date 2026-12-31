@@ -62,9 +62,8 @@ AVLNode* LeftRotate(AVLNode *x) {
     y->left=x;
     x->right=temp; 
     x->height=1+Max(GetHeight(x->left),GetHeight(x->right));
-    return y;
     y->height=1+Max((GetHeight(y->left)),(GetHeight(y->right)));
-    
+        return y;
 }
 
 // 3. 插入（递归版，方便回溯时顺手检查并旋转）
@@ -88,9 +87,29 @@ AVLNode* Insert(AVLNode *root, int key) {
 
     // TODO: 自己补齐下面 4 种情况
     // (1) LL 型: balance > 1 且 key < root->left->data  -> 右旋
+    if(balance>1&&key<root->left->data)
+    {
+        root=RightRotate(root);
+        
+    }else
     // (2) RR 型: balance < -1 且 key > root->right->data -> 左旋
+    if(balance<-1&&key>root->right->data)
+    {
+        root=LeftRotate(root);
+     
+    }else
     // (3) LR 型: balance > 1 且 key > root->left->data  -> 先左旋左孩子，再右旋自己
+    if(balance>1&&key>root->left->data)
+    {
+        root->left=LeftRotate(root->left);
+        root=RightRotate(root);
+       
+    }else
     // (4) RL 型: balance < -1 且 key < root->right->data -> 先右旋右孩子，再左旋自己
+if(balance<-1&&key<root->right->data){
+    root->right=RightRotate(root->right);
+    root=LeftRotate(root);
+}
 
     return root;
 }
